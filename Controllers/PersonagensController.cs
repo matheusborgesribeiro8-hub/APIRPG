@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using RpgApi.Data;
 using RpgApi.Models;
 using Microsoft.EntityFrameworkCore;
+using APIRPG.Extensions;
 
 namespace RpgApi.Controllers
 {
@@ -271,8 +272,27 @@ namespace RpgApi.Controllers
                 return BadRequest(ex.Message);
             }
         }
+        [HttpGet("GetByUser")]
+        public async Task<IActionResult> GetByUserAsync()
+        {
+            try
+            {
+                int id = User.UsuarioId();
+
+                List<Personagem> lista = await _context.TB_PERSONAGENS
+                .Where(u => u.Usuario.Id == id)
+                .ToListAsync();
+
+                return Ok(lista);
+            }
+            catch (System.Exception ex)
+            {
+                return BadRequest(ex.Message + " - " + ex.InnerException);
+            }
+           
 
 
 
     }
+}
 }
